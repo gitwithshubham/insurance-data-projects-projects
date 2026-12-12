@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Data Projects | Excel, SQL, Power BI Portfolio</title>
+<meta name="description" content="Portfolio of insurance operations data projects: Excel MIS tracker, SQL policy analysis and an insurance claims dashboard.">
+<style>
+  :root {
+    --navy: #1F3864; --blue: #2E75B6; --green: #4E9A3A; --amber: #E0A100; --red: #C0504D;
+    --ink: #1F2328; --muted: #5F6B7A; --line: #E3E7ED; --bg: #F5F7FA; --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  a { color: var(--blue); }
+  header { background: var(--navy); color: #fff; padding: 28px 24px 22px; }
+  header .wrap { max-width: 1180px; margin: 0 auto; }
+  header h1 { margin: 0 0 4px; font-size: 26px; }
+  header p { margin: 0; opacity: .85; }
+  header nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+  header nav a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 21px; margin: 0 0 4px; color: var(--navy); }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tag { font-size: 12px; background: #E8EEF7; color: var(--navy); padding: 2px 9px; border-radius: 10px; }
+  .filters { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .filters label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+  select, button { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid #C9D1DC; border-radius: 6px; background: #fff; }
+  button { cursor: pointer; color: var(--navy); }
+  button:hover { background: #EEF2F8; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .value { font-size: 26px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+  .panel h3 { margin: 0 0 2px; font-size: 15px; }
+  .panel .note { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 4px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: inherit; fill: var(--ink); }
+  .axis text { fill: var(--muted); font-size: 11px; }
+  .findings { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 8px; padding: 12px 16px; margin-top: 12px; font-size: 14px; }
+  .findings ul { margin: 6px 0 0; padding-left: 20px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { background: #EEF2F8; color: var(--navy); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  pre { background: #1E2430; color: #E6EDF3; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+  .files { font-size: 14px; }
+  .files li { margin: 3px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid, .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>SHIKHA KUMARI &middot; Insurance Data Projects</h1>
+    <p>Practice projects in MS Excel, SQL and Power BI using insurance operations data.</p>
+    <nav>
+      <a href="#dashboard">Claims Dashboard</a>
+      <a href="#sql">SQL Policy Analysis</a>
+      <a href="#excel">Excel MIS Tracker</a>
+      <a href="https://www.linkedin.com/in/shikha-kumari-a10778408/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== PROJECT 3: DASHBOARD ===================== -->
+  <section id="dashboard">
+    <h2>Insurance Claims Dashboard</h2>
+    <p class="sub">1,000 sample insurance claims, January to November 2026. Use the filters to explore. The Power BI version uses the same data and measures.</p>
+    <div class="tags"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">DAX</span><span class="tag">Data Modeling</span></div>
+
+    <div class="filters">
+      <label>Region <select id="fRegion"></select></label>
+      <label>Policy type <select id="fType"></select></label>
+      <button id="reset" type="button">Reset filters</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="label">Total claims</div><div class="value" id="kClaims">-</div></div>
+      <div class="kpi"><div class="label">Claim amount</div><div class="value" id="kAmount">-</div></div>
+      <div class="kpi"><div class="label">Approval rate</div><div class="value" id="kRate">-</div></div>
+      <div class="kpi"><div class="label">Avg settlement days</div><div class="value" id="kDays">-</div></div>
+      <div class="kpi"><div class="label">Pending claims</div><div class="value" id="kPending">-</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>Claims by policy type and status</h3>
+        <p class="note">Home and Life have the lowest approval rates.</p>
+        <div class="legend"><span><i style="background:var(--green)"></i>Settled</span><span><i style="background:var(--amber)"></i>Pending</span><span><i style="background:var(--red)"></i>Rejected</span></div>
+        <div id="cType"></div>
+      </div>
+      <div class="panel">
+        <h3>Claims received per month</h3>
+        <p class="note">Number of new claims each month.</p>
+        <div id="cMonth"></div>
+      </div>
+      <div class="panel">
+        <h3>Average settlement days by policy type</h3>
+        <p class="note">Settled claims only. Lower is faster.</p>
+        <div id="cDays"></div>
+      </div>
+      <div class="panel">
+        <h3>Approved amount by region</h3>
+        <p class="note">Total paid out on settled claims, in Rs lakh.</p>
+        <div id="cRegion"></div>
+      </div>
+    </div>
+
+    <div class="findings">
+      <strong>Key findings (all data)</strong>
+      <ul>
+        <li>62.2% of claims are settled; 191 claims (19.1%) are still pending.</li>
+        <li>Motor claims settle fastest (9.1 days on average); Life claims take the longest (29.0 days).</li>
+        <li>Home claims have the highest rejection rate (27.5%), so document checks for Home claims need attention.</li>
+        <li>North region receives the largest approved payout (Rs 2.22 crore of Rs 6.31 crore).</li>
+      </ul>
+    </div>
+    <ul class="files">
+      <li>Data: <a href="03-powerbi-claims-dashboard/Claims_Data.xlsx">Claims_Data.xlsx</a> &middot; <a href="03-powerbi-claims-dashboard/Claims_Data.csv">Claims_Data.csv</a></li>
+      <li>Power BI build files: <a href="03-powerbi-claims-dashboard/power_query.m">power_query.m</a> &middot; <a href="03-powerbi-claims-dashboard/measures.dax">measures.dax</a> &middot; <a href="03-powerbi-claims-dashboard/theme.json">theme.json</a> &middot; <a href="03-powerbi-claims-dashboard/README.md">build steps</a></li>
+    </ul>
+  </section>
+
+  <!-- ===================== PROJECT 2: SQL ===================== -->
+  <section id="sql">
+    <h2>Policy &amp; Premium Analysis (SQL)</h2>
+    <p class="sub">A small insurance database with customers, policies and payments tables, used to answer 8 business questions.</p>
+    <div class="tags"><span class="tag">SQL</span><span class="tag">JOINs</span><span class="tag">GROUP BY / HAVING</span><span class="tag">Subqueries</span></div>
+    <div class="cards">
+      <div class="panel">
+        <h3>Which active policies renew in January 2027?</h3>
+<pre>SELECT c.customer_name, p.policy_id, p.product, p.end_date
+FROM policies p
+JOIN customers c ON p.customer_id = c.customer_id
+WHERE p.end_date BETWEEN '2027-01-01' AND '2027-01-31'
+  AND p.status = 'Active'
+ORDER BY p.end_date;</pre>
+        <table>
+          <thead><tr><th>Customer</th><th>Policy</th><th>Product</th><th>Renewal date</th></tr></thead>
+          <tbody>
+            <tr><td>Imran Khan</td><td>106</td><td>Health</td><td>2027-01-04</td></tr>
+            <tr><td>Aarav Mehta</td><td>101</td><td>Health</td><td>2027-01-14</td></tr>
+            <tr><td>Rahul Verma</td><td>104</td><td>Life</td><td>2027-01-19</td></tr>
+            <tr><td>Neha Yadav</td><td>108</td><td>Motor</td><td>2027-01-24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Premium by product</h3>
+<pre>SELECT product, COUNT(*) AS total_policies,
+       SUM(premium) AS total_premium
+FROM policies
+GROUP BY product
+ORDER BY total_premium DESC;</pre>
+        <table>
+          <thead><tr><th>Product</th><th class="num">Policies</th><th class="num">Total premium (Rs)</th></tr></thead>
+          <tbody>
+            <tr><td>Life</td><td class="num">2</td><td class="num">55,000</td></tr>
+            <tr><td>Health</td><td class="num">4</td><td class="num">47,500</td></tr>
+            <tr><td>Motor</td><td class="num">3</td><td class="num">22,000</td></tr>
+            <tr><td>Home</td><td class="num">1</td><td class="num">6,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="findings">
+      <strong>Key findings</strong>
+      <ul>
+        <li>Life brings the most premium (Rs 55,000) from only 2 policies.</li>
+        <li>3 of 8 paid premiums came in late; both unpaid policies have lapsed (Rs 17,000 premium lost).</li>
+        <li>4 renewals fall due in January 2027, so reminders should go out in December.</li>
+      </ul>
+    </div>
+    <ul class="files">
+      <li><a href="02-sql-policy-analysis/schema_and_data.sql">schema_and_data.sql</a> &middot; <a href="02-sql-policy-analysis/analysis_queries.sql">analysis_queries.sql</a> &middot; <a href="02-sql-policy-analysis/query_results.md">all 8 query results</a> &middot; <a href="02-sql-policy-analysis/insurance.db">insurance.db</a></li>
+    </ul>
+  </section>
+
+  <!-- ===================== PROJECT 1: EXCEL ===================== -->
+  <section id="excel">
+    <h2>Daily MIS Tracker (Excel)</h2>
+    <p class="sub">Tracks 100 insurance work cases against SLA rules and shows breaches by process and by team member.</p>
+    <div class="tags"><span class="tag">MS Excel</span><span class="tag">XLOOKUP</span><span class="tag">NETWORKDAYS</span><span class="tag">COUNTIFS</span><span class="tag">Pivot Tables</span><span class="tag">Conditional Formatting</span></div>
+    <div class="cards">
+      <div class="panel"><h3>Cases vs SLA breaches by process</h3><img src="01-excel-mis-tracker/images/summary_chart.png" alt="Column chart of cases and SLA breaches for New Business, Endorsement, Renewal and Claim"></div>
+      <div class="panel"><h3>SLA result by team member (pivot chart)</h3><img src="01-excel-mis-tracker/images/pivot_chart.png" alt="Pivot chart of breached vs within-SLA cases for each team member"></div>
+    </div>
+    <ul class="files">
+      <li><a href="01-excel-mis-tracker/Daily_MIS_Tracker.xlsx">Download Daily_MIS_Tracker.xlsx</a> &middot; <a href="01-excel-mis-tracker/README.md">how it works</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>Sample data is synthetic and created for practice. Built with Excel, SQL, Power BI and HTML.</footer>
+
+<script src="web/claims-data.js"></script>
+<script>
+(function () {
+  // Row layout: [policyType, region, claimDate, claimAmount, status, settlementDays, approvedAmount]
+  var DATA = window.CLAIMS || [];
+  var TYPES = ["Health", "Motor", "Home", "Life"];
+  var REGIONS = ["North", "South", "East", "West"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+  var COLORS = { Settled: "#4E9A3A", Pending: "#E0A100", Rejected: "#C0504D" };
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fill(sel, items) {
+    sel.innerHTML = '<option value="">All</option>' + items.map(function (v) { return '<option>' + v + '</option>'; }).join("");
+  }
+  var fRegion = document.getElementById("fRegion"), fType = document.getElementById("fType");
+  fill(fRegion, REGIONS); fill(fType, TYPES);
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function svg(w, h) { return el("svg", { viewBox: "0 0 " + w + " " + h, role: "img" }); }
+  function tip(node, text) { node.appendChild(el("title", {}, text)); return node; }
+  function inr(n) { return Math.round(n).toLocaleString("en-IN"); }
+  function crore(n) { return "Rs " + (n / 1e7).toFixed(2) + " Cr"; }
+  function niceMax(v) { if (v <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(v))); var m = Math.ceil(v / p); return (m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+
+  // Horizontal stacked bars: rows = TYPES, segments = statuses
+  function stacked(target, rows) {
+    var W = 520, rowH = 34, L = 62, R = 46, T = 6, H = T + rows.length * rowH + 22;
+    var s = svg(W, H), max = niceMax(Math.max.apply(null, rows.map(function (r) { return r.total; })));
+    var x = function (v) { return L + (W - L - R) * v / max; };
+    var ax = el("g", { "class": "axis" });
+    for (var i = 0; i <= 4; i++) {
+      var v = max * i / 4;
+      ax.appendChild(el("line", { x1: x(v), x2: x(v), y1: T, y2: H - 18, stroke: "#E3E7ED" }));
+      ax.appendChild(el("text", { x: x(v), y: H - 4, "text-anchor": "middle" }, inr(v)));
+    }
+    s.appendChild(ax);
+    rows.forEach(function (r, idx) {
+      var y = T + idx * rowH + 6, cx = L;
+      s.appendChild(el("text", { x: L - 8, y: y + 15, "text-anchor": "end", "font-size": 12 }, r.name));
+      ["Settled", "Pending", "Rejected"].forEach(function (st) {
+        var w = x(r[st]) - L;
+        if (w > 0) s.appendChild(tip(el("rect", { x: cx, y: y, width: w, height: 22, fill: COLORS[st] }),
+          r.name + " - " + st + ": " + r[st] + " (" + (100 * r[st] / r.total).toFixed(1) + "%)"));
+        cx += w;
+      });
+      s.appendChild(el("text", { x: cx + 6, y: y + 15, "font-size": 12, fill: "#5F6B7A" }, r.total));
+    });
+    target.replaceChildren(s);
+  }
+
+  // Simple vertical bars or horizontal bars with value labels
+  function hbars(target, labels, values, fmt, color) {
+    var W = 520, rowH = 34, L = 62, R = 70, T = 6, H = T + labels.length * rowH + 4;
+    var s = svg(W, H), max = Math.max.apply(null, values.concat([0])) || 1;
+    labels.forEach(function (lab, i) {
+      var y = T + i * rowH + 6, w = (W - L - R) * values[i] / max;
+      s.appendChild(el("text", { x: L - 8, y: y + 15, "text-anchor": "end", "font-size": 12 }, lab));
+      s.appendChild(tip(el("rect", { x: L, y: y, width: Math.max(w, 0), height: 22, fill: color, rx: 2 }), lab + ": " + fmt(values[i])));
+      s.appendChild(el("text", { x: L + w + 6, y: y + 15, "font-size": 12, fill: "#5F6B7A" }, fmt(values[i])));
+    });
+    target.replaceChildren(s);
+  }
+
+  function line(target, labels, values) {
+    var W = 520, H = 190, L = 40, R = 14, T = 14, B = 26;
+    var s = svg(W, H), max = niceMax(Math.max.apply(null, values.concat([1])));
+    var x = function (i) { return L + (W - L - R) * i / (labels.length - 1); };
+    var y = function (v) { return T + (H - T - B) * (1 - v / max); };
+    var ax = el("g", { "class": "axis" });
+    for (var i = 0; i <= 4; i++) {
+      var v = max * i / 4;
+      ax.appendChild(el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#E3E7ED" }));
+      ax.appendChild(el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, inr(v)));
+    }
+    labels.forEach(function (lab, i) { ax.appendChild(el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, lab)); });
+    s.appendChild(ax);
+    var d = values.map(function (v, i) { return (i ? "L" : "M") + x(i) + "," + y(v); }).join(" ");
+    s.appendChild(el("path", { d: d, fill: "none", stroke: "#2E75B6", "stroke-width": 2.5 }));
+    values.forEach(function (v, i) {
+      s.appendChild(tip(el("circle", { cx: x(i), cy: y(v), r: 4, fill: "#fff", stroke: "#2E75B6", "stroke-width": 2 }), labels[i] + ": " + v + " claims"));
+    });
+    target.replaceChildren(s);
+  }
+
+  function render() {
+    var reg = fRegion.value, typ = fType.value;
+    var rows = DATA.filter(function (r) { return (!reg || r[1] === reg) && (!typ || r[0] === typ); });
+    var n = rows.length, amount = 0, settled = 0, pending = 0, daysSum = 0, daysN = 0;
+    var byType = {}, byMonth = MONTHS.map(function () { return 0; }), byRegion = {}, daysByType = {};
+    TYPES.forEach(function (t) { byType[t] = { name: t, total: 0, Settled: 0, Pending: 0, Rejected: 0 }; daysByType[t] = [0, 0]; });
+    REGIONS.forEach(function (g) { byRegion[g] = 0; });
+    rows.forEach(function (r) {
+      amount += r[3];
+      if (r[4] === "Settled") settled++;
+      if (r[4] === "Pending") pending++;
+      if (r[5] != null) { daysSum += r[5]; daysN++; daysByType[r[0]][0] += r[5]; daysByType[r[0]][1]++; }
+      byType[r[0]].total++; byType[r[0]][r[4]]++;
+      var m = parseInt(r[2].slice(5, 7), 10) - 1; if (m < MONTHS.length) byMonth[m]++;
+      byRegion[r[1]] += r[6];
+    });
+    document.getElementById("kClaims").textContent = inr(n);
+    document.getElementById("kAmount").textContent = crore(amount);
+    document.getElementById("kRate").textContent = n ? (100 * settled / n).toFixed(1) + "%" : "-";
+    document.getElementById("kDays").textContent = daysN ? (daysSum / daysN).toFixed(1) : "-";
+    document.getElementById("kPending").textContent = inr(pending);
+
+    var typeRows = TYPES.map(function (t) { return byType[t]; }).filter(function (r) { return r.total > 0; });
+    stacked(document.getElementById("cType"), typeRows);
+    line(document.getElementById("cMonth"), MONTHS, byMonth);
+    var dTypes = TYPES.filter(function (t) { return daysByType[t][1] > 0; });
+    hbars(document.getElementById("cDays"), dTypes, dTypes.map(function (t) { return daysByType[t][0] / daysByType[t][1]; }),
+      function (v) { return v.toFixed(1) + " days"; }, "#1F3864");
+    var regs = REGIONS.slice().sort(function (a, b) { return byRegion[b] - byRegion[a]; });
+    hbars(document.getElementById("cRegion"), regs, regs.map(function (g) { return byRegion[g]; }),
+      function (v) { return (v / 1e5).toFixed(1) + " L"; }, "#2E75B6");
+  }
+
+  fRegion.addEventListener("change", render);
+  fType.addEventListener("change", render);
+  document.getElementById("reset").addEventListener("click", function () { fRegion.value = ""; fType.value = ""; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

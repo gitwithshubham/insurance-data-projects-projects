@@ -1,0 +1,10 @@
+{
+  "name": "Insurance Navy",
+  "dataColors": ["#1F3864", "#2E75B6", "#70AD47", "#C0504D", "#FFC000", "#7F7F7F", "#5B9BD5", "#A5A5A5"],
+  "background": "#FFFFFF",
+  "foreground": "#1F1F1F",
+  "tableAccent": "#1F3864",
+  "good": "#70AD47",
+  "neutral": "#FFC000",
+  "bad": "#C0504D"
+}

@@ -1,0 +1,21 @@
+Total Claims: 1000
+Total Claim Amount: Rs 125,778,000
+Total Approved Amount: Rs 63,125,600
+Status counts: Settled 622, Pending 191, Rejected 187
+Approval Rate: 62.2%
+Avg Settlement Days: 14.2
+
+By policy type:
+             claims  approval_rate  rejected_pct  avg_days  avg_claim
+Policy_Type                                                          
+Health          417           65.2          16.1      15.1     109388
+Home            207           49.3          27.5      17.2     153744
+Life             76           48.7          15.8      29.0     322671
+Motor           300           70.3          17.0       9.1      79383
+
+By region (approved amount):
+Region
+North    22213780
+South    14686430
+West     13914460
+East     12310930

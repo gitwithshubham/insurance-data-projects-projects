@@ -1,0 +1,44 @@
+// ============================================================
+// DAX for the Insurance Claims Dashboard
+// Create each MEASURE with: Home > New measure (one at a time).
+// ============================================================
+
+Total Claims = COUNTROWS ( Claims )
+
+Total Claim Amount = SUM ( Claims[Claim_Amount] )
+
+Total Approved Amount = SUM ( Claims[Approved_Amount] )
+
+Settled Claims = CALCULATE ( [Total Claims], Claims[Status] = "Settled" )
+
+Pending Claims = CALCULATE ( [Total Claims], Claims[Status] = "Pending" )
+
+Rejected Claims = CALCULATE ( [Total Claims], Claims[Status] = "Rejected" )
+
+// Format as Percentage (Measure tools > Format > %)
+Approval Rate = DIVIDE ( [Settled Claims], [Total Claims] )
+
+// Format as Percentage
+Rejection Rate = DIVIDE ( [Rejected Claims], [Total Claims] )
+
+// Format as Decimal number, 1 decimal place
+Avg Settlement Days = AVERAGE ( Claims[Settlement_Days] )
+
+
+// ============================================================
+// DATE TABLE  (Modeling > New table)
+// ============================================================
+
+Calendar = CALENDAR ( DATE ( 2026, 1, 1 ), DATE ( 2026, 12, 31 ) )
+
+// Then add these two COLUMNS to the Calendar table
+// (select Calendar in the Data pane > Table tools > New column):
+
+Month = FORMAT ( 'Calendar'[Date], "MMM" )
+
+MonthNo = MONTH ( 'Calendar'[Date] )
+
+// Finally:
+// 1. Select Calendar[Month] > Column tools > Sort by column > MonthNo
+// 2. Model view: drag Calendar[Date] onto Claims[Claim_Date] (one-to-many)
+// 3. Select the Calendar table > Table tools > Mark as date table > Date
